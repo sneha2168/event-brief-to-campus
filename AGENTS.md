@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- App data (events, registrations, accounts, session) lives in browser Local Storage via `src/lib/campus-store.ts`; rules are pure functions in `src/lib/campus-logic.ts` with tests in `src/test`. Why: the assignment asks for Local Storage and testable logic.
+- Page bodies live in `src/components/pages/` and each route file loads its page with `React.lazy` inside `Suspense`. Why: lazy loading is a graded requirement.
+- Pages that need a signed-in role wrap their body in `RequireRole`. Why: sessions exist only in the browser, so guards run after hydration.
